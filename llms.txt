@@ -1,0 +1,31 @@
+# vendor-blast
+
+> Response kit for a breach at a SaaS vendor that holds your customer data and your integration keys, built after PLAID, Inc.'s (Tokyo) KARTE breach of 13 November 2026, in which integration credentials for 754 client firms leaked and MUFG Bank and others reported customer data. Credential status and a ranked revocation queue (live, vendor-console-only, refresh-token-only per RFC 7009, late), a downstream log hunt keyed to the vendor's compromise, shutdown and revocation times (HU-DARK, HU-POSTREVOKE-OK/DENIED, HU-OFFNET, HU-WRITE, Poisson volume bursts), harm tiers per data feed with k-anonymity and suppression advice, a known-pair test that exposes unkeyed hashes posing as pseudonyms, and offboarding gaps from the interagency third-party guidance. For banks, lenders, fintechs, vendor-risk, privacy and incident-response teams. Standard library only; reads files, makes no network calls. Engineering checklist, not legal advice.
+
+Tested on synthetic data only. Every finding code names its source and quotes its sentence.
+
+Built and maintained by Art Akopian, CEO of [Banrox](https://banrox.com).
+
+## Docs
+
+- [README.md](https://github.com/BanroxArt/vendor-blast/blob/main/README.md): Why, commands, worked example, limits.
+- [docs/codes.md](https://github.com/BanroxArt/vendor-blast/blob/main/docs/codes.md): Every finding code, severity and source sentence, Japanese quotes with English glosses.
+- [docs/format.md](https://github.com/BanroxArt/vendor-blast/blob/main/docs/format.md): Inventory, incident, log, sample and pair formats; exit codes.
+- [docs/sources.md](https://github.com/BanroxArt/vendor-blast/blob/main/docs/sources.md): Primary sources with the passages used.
+- [SKILL.md](https://github.com/BanroxArt/vendor-blast/blob/main/SKILL.md): Agent skill for vendor-breach response.
+
+## Source
+
+- [model.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/model.py): Inventory, incident and log readers; offset-aware timestamps only.
+- [blast.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/blast.py): Credential status, capability and revocation queue.
+- [hunt.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/hunt.py): Downstream log hunt and Poisson burst test.
+- [fields.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/fields.py): Feed harm tiers, k-anonymity and suppression options.
+- [pseudo.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/pseudo.py): Unkeyed-hash detection, domain sizes and enumeration.
+- [offboard.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/offboard.py): Ended-relationship checks.
+- [codes.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/codes.py): Code registry with sources and quoted sentences.
+
+## Optional
+
+- [examples/](https://github.com/BanroxArt/vendor-blast/tree/main/examples): Synthetic inventory, incident, logs, samples and pairs.
+- [synth.py](https://github.com/BanroxArt/vendor-blast/blob/main/src/vendorblast/synth.py): Synthetic input builders used by tests and examples.
+- [CHANGELOG](https://github.com/BanroxArt/vendor-blast/blob/main/CHANGELOG.md): Notable changes.

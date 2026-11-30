@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using these metadata.
+type: software
+title: vendor-blast
+abstract: >-
+  Response kit for a breach at a SaaS vendor that holds an institution's customer data and its
+  integration keys, built after the KARTE breach disclosed by PLAID, Inc. (Tokyo) in November
+  2026: credential status and a ranked revocation queue (live, vendor-side-only, refresh-only,
+  late), a downstream log hunt keyed to the vendor's compromise, shutdown and revocation times,
+  harm tiers per data feed with k-anonymity and unkeyed-pseudonym detection, and offboarding
+  gaps. Engineering checklist, not legal advice. Tested on synthetic data only.
+authors:
+  - family-names: Akopian
+    given-names: Art
+    affiliation: Banrox Inc.
+    email: opensource@banrox.com
+    orcid: "https://orcid.org/0009-0005-9105-2459"
+repository-code: https://github.com/BanroxArt/vendor-blast
+license: MIT
+version: 0.1.0
+date-released: 2026-11-30
+keywords:
+  - third-party-risk
+  - vendor-risk
+  - incident-response
+  - credential-revocation
+  - data-breach
+  - pseudonymization
+  - k-anonymity
+  - fintech

@@ -1,0 +1,12 @@
+# Synthetic incident. The vendor clock follows the public KARTE timeline (JST).
+[incident]
+title = "CX platform breach (synthetic example)"
+vendor = "cxp"
+compromise_start = "2026-11-13T01:30:00+09:00"
+detected = "2026-11-13T08:59:00+09:00"
+vendor_dark = "2026-11-13T14:27:00+09:00"
+contained = "2026-11-13T15:23:00+09:00"
+notice_received = "2026-11-13T17:00:00+09:00"
+categories = ["credentials", "linked", "analytics", "cache"]
+grace_minutes = 15
+baseline_days = 14

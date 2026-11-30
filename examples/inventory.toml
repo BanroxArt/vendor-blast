@@ -1,0 +1,177 @@
+# Synthetic inventory. Every name, key label and fingerprint is invented.
+[org]
+name = "Example Bank (synthetic)"
+as_of = "2026-11-18T09:00:00+09:00"
+rotation_days = 365
+revoke_target_hours = 24
+
+[[vendor]]
+id = "cxp"
+name = "Example CX platform"
+status = "active"
+deletion_clause = true
+egress = ["192.0.2.0/27", "2001:db8:cafe::/48"]
+
+[[vendor]]
+id = "oldmail"
+name = "Former newsletter service"
+status = "ended"
+ended = 2025-06-30
+deletion_clause = false
+
+[[vendor]]
+id = "survey"
+name = "Former survey tool"
+status = "ended"
+ended = 2026-03-31
+deletion_confirmed = 2026-04-20
+deletion_evidence = "vendor deletion certificate, ticket VR-1182"
+deletion_clause = true
+
+[[credential]]
+id = "cxp-mail-key"
+vendor = "cxp"
+service = "mail-delivery"
+kind = "api_key"
+scopes = ["mail.send", "templates.read"]
+issuer = "mail-delivery console > Settings > API keys"
+created = "2024-02-01T10:00:00+09:00"
+fingerprint = "dcb31ffe98e2b334"
+
+[[credential]]
+id = "cxp-crm-oauth"
+vendor = "cxp"
+service = "crm"
+kind = "oauth_refresh"
+scopes = ["contacts.read", "contacts.write"]
+issuer = "crm admin > Connected apps > revoke"
+created = "2026-01-10T10:00:00+09:00"
+expires = "2027-01-10T10:00:00+09:00"
+revoked_at = "2026-11-13T19:10:00+09:00"
+access_token_revocation = false
+access_token_ttl_hours = 12
+fingerprint = "dfb5eae29cd1d490"
+
+[[credential]]
+id = "cxp-push-key"
+vendor = "cxp"
+service = "push"
+kind = "api_key"
+scopes = ["push:send"]
+issuer = "push console > Server keys"
+created = "2025-09-01T10:00:00+09:00"
+vendor_side_removed = "2026-11-13T18:00:00+09:00"
+fingerprint = "44e0b596b95fbe02"
+
+[[credential]]
+id = "cxp-dwh-sa"
+vendor = "cxp"
+service = "warehouse"
+kind = "service_account_key"
+scopes = ["dataset.read", "dataset.export"]
+issuer = "cloud IAM > service accounts > keys"
+created = "2023-05-01T10:00:00+09:00"
+revoked_at = "2026-11-16T11:00:00+09:00"
+fingerprint = "7db3c3f7adb89d5a"
+
+[[credential]]
+id = "cxp-sms-key"
+vendor = "cxp"
+service = "sms"
+kind = "api_key"
+scopes = ["sms.send"]
+issuer = "sms console > API"
+created = "2026-06-01T10:00:00+09:00"
+expires = "2027-06-01T10:00:00+09:00"
+revoked_at = "2026-11-13T16:05:00+09:00"
+shared_with = ["oldmail"]
+fingerprint = "4642eded25e5b3d8"
+
+[[credential]]
+id = "cxp-stg-mail"
+vendor = "cxp"
+service = "mail-delivery"
+kind = "api_key"
+environment = "stg"
+scopes = ["*"]
+created = "2026-08-01T10:00:00+09:00"
+fingerprint = "569e5a478b081aa7"
+
+[[credential]]
+id = "oldmail-smtp"
+vendor = "oldmail"
+service = "smtp-relay"
+kind = "smtp_password"
+issuer = "relay admin > users"
+created = "2022-04-01T10:00:00+09:00"
+
+[[feed]]
+id = "cxp-members"
+vendor = "cxp"
+dataset = "member table (linked)"
+records = 412000
+includes_former = true
+cacheable = true
+  [[feed.field]]
+  name = "member_hash"
+  class = "pseudonym"
+  transform = "hash"
+  domain = "digits:7"
+  [[feed.field]]
+  name = "birth_date"
+  class = "quasi"
+  granularity = "full date"
+  [[feed.field]]
+  name = "gender"
+  class = "quasi"
+  [[feed.field]]
+  name = "postcode"
+  class = "quasi"
+  granularity = "postcode"
+  [[feed.field]]
+  name = "email"
+  class = "contact"
+
+[[feed]]
+id = "cxp-segments"
+vendor = "cxp"
+dataset = "notice targeting segments"
+records = 6500000
+cacheable = true
+  [[feed.field]]
+  name = "age_band"
+  class = "quasi"
+  transform = "bucketed"
+  [[feed.field]]
+  name = "gender"
+  class = "quasi"
+  [[feed.field]]
+  name = "region"
+  class = "quasi"
+  granularity = "prefecture"
+
+[[feed]]
+id = "cxp-events"
+vendor = "cxp"
+dataset = "app behaviour events"
+records = 9100000
+  [[feed.field]]
+  name = "visitor_id"
+  class = "pseudonym"
+  transform = "hmac"
+  [[feed.field]]
+  name = "screen"
+  class = "behaviour"
+
+[[feed]]
+id = "oldmail-list"
+vendor = "oldmail"
+dataset = "newsletter list"
+records = 88000
+last_sent = "2025-09-14T10:00:00+09:00"
+  [[feed.field]]
+  name = "name"
+  class = "direct"
+  [[feed.field]]
+  name = "email"
+  class = "contact"
