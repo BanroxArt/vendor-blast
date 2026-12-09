@@ -75,5 +75,10 @@ def test_wording_follows_the_sources() -> None:
     assert "do not add up" in readme and "must not be added" in sources
     # The status page and the stolen keys.
     assert "19 November, 11:08 JST" in readme and "still listed as unresolved" in readme
+    assert "As of 9 December 2026 (PT) the incident is still unresolved" in readme
+    assert "2 December, 20:19 JST" in readme
+    # FD-CACHE: the cache cannot be told apart, so cacheable feeds are "possibly leaked".
+    assert "every cacheable feed counts as possibly leaked (`FD-CACHE`)" in readme
+    assert "counts as leaked (`FD-CACHE`)" not in readme
     assert "None of the notices we read says the keys were used" in readme
     assert "15 November 2026, 16:01 JST" in sources and "20:52" not in sources

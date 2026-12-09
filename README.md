@@ -52,7 +52,12 @@ the story in four steps:
   not confirmed fraudulent use or other harm arising from the incident.
 - [KARTE's status page](https://status.karte.io/) carried an incident opened on 13 November; as
   we fetched it on 30 November (PT) its last update was 19 November, 11:08 JST, and it was still
-  listed as unresolved.
+  listed as unresolved. As of 9 December 2026 (PT) the incident is still unresolved (status
+  "investigating", page indicator "Major System Outage"). Its latest update, 2 December, 20:19 JST,
+  says PLAID is contacting affected customers one by one and answering their questions, following
+  its 20 November press release, that the page will be updated once a date for restarting the
+  service is known, and that other notices will go on PLAID's progress page (plaid.co.jp/notice)
+  or to customers individually (our summary).
 
 Nothing here is specific to KARTE or Japan. A marketing, notification or CX platform that sends
 email for you, syncs segments to your CRM or pops notices in your app holds keys to those systems
@@ -137,7 +142,7 @@ a quasi-identifier set that singles people out, or former customers; `low` other
   normalisations, encodings, truncation and any constant salt you name. If one reproduces every
   pair, the transform is unkeyed whatever the design document says. `--enumerate` shows it on
   small synthetic spaces and never prints originals.
-- If the vendor's cache was in scope, every cacheable feed counts as leaked (`FD-CACHE`).
+- If the vendor's cache was in scope, every cacheable feed counts as possibly leaked (`FD-CACHE`), as PLAID does for its end-user cache.
 
 This module says nothing about MUFG's transform, which is not public. It tells you about yours.
 
