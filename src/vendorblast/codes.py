@@ -3,7 +3,7 @@
 Sources:
   plaid1116  PLAID, Inc. (TSE 4165), notice of 16 November 2026 on the KARTE leak.
   plaid1120  PLAID, Inc., TDnet filing of 20 November 2026: investigation results and restart.
-  status     KARTE status page, update of 15 November 2026, 20:52 JST.
+  status     KARTE status page, update of 15 November 2026, 16:01 JST.
   mufg1118   MUFG Bank, notice of 18 November 2026 on unauthorised access at its contractor.
   mufg1130   MUFG Bank, follow-up notice of 30 November 2026.
   tprm       Interagency Guidance on Third-Party Relationships: Risk Management, 88 FR 37920
@@ -35,7 +35,7 @@ class Code(NamedTuple):
 SOURCES = {
     "plaid1116": "PLAID, Inc., notice on the KARTE leak, 16 Nov 2026",
     "plaid1120": "PLAID, Inc., TDnet filing on investigation results, 20 Nov 2026",
-    "status": "KARTE status page, update of 15 Nov 2026 20:52 JST",
+    "status": "KARTE status page, update of 15 Nov 2026 16:01 JST",
     "mufg1118": "MUFG Bank, notice on unauthorised access at a contractor, 18 Nov 2026",
     "mufg1130": "MUFG Bank, follow-up notice, 30 Nov 2026",
     "tprm": "Interagency Guidance on Third-Party Relationships, 88 FR 37920, 9 Jun 2023",
@@ -241,7 +241,7 @@ CODES: dict[str, Code] = {
         "FD",
         "medium",
         "plaid1120",
-        "vendor cache was in scope; every field that can pass through the cache counts as leaked",
+        "vendor cache was in scope; every field that can pass through it is treated as possibly leaked",
         "漏えいしたデータと漏えいしていないデータを判別することができません。",
     ),
     "FD-FORMER": Code(

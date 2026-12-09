@@ -24,18 +24,35 @@ the story in four steps:
   drive its clients' other services, such as email delivery. PLAID asked every client to revoke
   them, warning that otherwise the connected services could see "unintended writing or leaking of
   data" (our translation).
-- [20 November](https://www2.jpx.co.jp/disc/41650/140120261119583758.pdf): final counts, by
-  client firm and not additive: integration credentials for 754, linked customer data for 570,
-  behaviour analytics for 487, and up to 409 whose real-time cache could not be reconstructed, so
-  everything that might have been in it is treated as leaked. Data from clients whose contracts
-  had ended was in the haul; PLAID's terms required deletion and it had not happened. Phased
-  restart targeted for mid-January 2027.
-- The clients' own notices show the spread of harm. [MUFG Bank](https://www.bk.mufg.jp/news/news2026/pdf/news1118.pdf)
-  lost about 6.5 million records of gender, age and region, "no information that lets a third
-  party identify a customer or contact them" (our translation). Its
-  [30 November follow-up](https://www.bk.mufg.jp/news/news2026/pdf/news1130.pdf) adds about 50,000
-  customer management numbers "transformed so that the original number cannot be known". Other
-  clients that sent names and email addresses lost names and email addresses.
+- [20 November](https://www2.jpx.co.jp/disc/41650/140120261119583758.pdf): the investigation
+  results, which describe the entry point differently from 16 November (a flaw in the internal
+  processing of part of a public data-retrieval route); we keep both wordings. The counts are of
+  client companies per category: integration credentials 754, linked customer data 570, behaviour
+  analytics 487, and up to 409 for the end-user cache (an estimated maximum). PLAID says some
+  companies fall in more than one category, so the four counts do not add up to the number of
+  companies affected, and it published no unique total. For the cache PLAID cannot tell leaked
+  data from data that was not, so it treats everything that may have been in it as possibly
+  leaked. Data from clients whose contracts had ended was included; PLAID's terms required
+  deletion and it had not happened. Phased restart targeted for mid-January 2027.
+- The clients' own notices show the spread of harm. MUFG Bank, Ltd.
+  ([18 November](https://www.bk.mufg.jp/news/news2026/pdf/news1118.pdf)) reported a confirmed
+  leak of about 6.5 million records of customers' gender, age and residential region, which it
+  had provided to PLAID under an outsourcing contract, and said the leaked information does not
+  include information that would let a third party identify a customer or contact one (our
+  translation). Its [30 November follow-up](https://www.bk.mufg.jp/news/news2026/pdf/news1130.pdf)
+  reports a possible additional leak of about 50,000 customer management numbers, which it
+  describes as numbers on which transformation was performed so that the original number would
+  not be known. [Money Forward](https://corp.moneyforward.com/news/info/20261120-mf-press-1/)
+  published a notice on 20 November and added a 30 November addendum to the same page; it covers
+  Money Forward, Inc. and Money Forward X Co., Ltd. and concerns internal identifiers and email
+  addresses, and the addendum revises the counts and adds employee details.
+- Use of the stolen keys: PLAID warned that unless the keys were revoked, connected services
+  could see unintended writing or leaking of data. None of the notices we read says the keys were
+  used against a connected service. As of their notices MUFG Bank and Money Forward said they had
+  not confirmed fraudulent use or other harm arising from the incident.
+- [KARTE's status page](https://status.karte.io/) carried an incident opened on 13 November; as
+  we fetched it on 30 November (PT) its last update was 19 November, 11:08 JST, and it was still
+  listed as unresolved.
 
 Nothing here is specific to KARTE or Japan. A marketing, notification or CX platform that sends
 email for you, syncs segments to your CRM or pops notices in your app holds keys to those systems
@@ -179,7 +196,7 @@ pack finds:
   for small samples and the threshold is a policy choice.
 - Known-pair testing proves a transform unkeyed when it matches. A miss means none of the tried
   constructions match, not that the transform is sound.
-- The tool has been run on synthetic data only.
+- Tested on synthetic data only.
 
 ## Sources
 

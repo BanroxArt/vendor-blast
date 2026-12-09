@@ -21,27 +21,41 @@ PLAID and MUFG documents are Japan Standard Time (UTC+9).
 - PLAID, Inc., TDnet filing "「KARTE」への不正アクセスに関する調査結果およびサービス再開の見通しのお知らせ",
   20 November 2026. https://www2.jpx.co.jp/disc/41650/140120261119583758.pdf
   Used: entry through a flaw in the internal processing of part of a public data-retrieval
-  route; the four categories with client counts (linked data 570, analytics 487, cache up to
-  409, integration credentials 754; overlapping, not additive); cache contents cannot be
+  route (the 16 November notice words it differently and both are kept); the four categories with
+  company counts (linked data 570, analytics 487, cache up to 409 as an estimated maximum,
+  integration credentials 754). PLAID's note says companies can fall in several categories, so
+  the counts do not sum to the number of companies in scope, and no unique total was published;
+  they must not be added. Cache contents cannot be
   separated into leaked and not leaked (`FD-CACHE`); data of clients whose contracts had ended
   was held in breach of the terms of use (`OB-NODELETE`); all services stopped and stolen
   credentials revoked (`HU-DARK`); phased restart targeted for mid-January 2027.
-- KARTE status page, update of 15 November 2026, 20:52 JST. https://status.karte.io/
-  Used: the repeated request to revoke integration credentials (`BL-LATE`).
-- MUFG Bank, "当行委託先が提供するサービスへの不正アクセスについて", 18 November 2026.
+- KARTE status page, update of 15 November 2026, 16:01 JST. https://status.karte.io/
+  Used: the repeated request to revoke integration credentials (`BL-LATE`). As fetched on
+  30 November 2026 (PT) the incident was still listed as unresolved and its last update was
+  19 November, 11:08 JST; it carried no update for the 20 November investigation results.
+- MUFG Bank, Ltd. (株式会社三菱UFJ銀行), "当行委託先が提供するサービスへの不正アクセスについて",
+  18 November 2026.
   https://www.bk.mufg.jp/news/news2026/pdf/news1118.pdf
-  Used: about 6.5 million records of gender, age and region sent to the contractor under an
-  outsourcing contract; no information that identifies or contacts a customer (`FD-LOW`);
+  Used: a confirmed leak of about 6.5 million records of gender, age and region provided to
+  PLAID under an outsourcing contract; no information that identifies or contacts a customer
+  (`FD-LOW`); not an intrusion into the bank's own systems; no fraudulent use confirmed as of the
+  notice;
   warning about suspicious contacts exploiting the announcement (`FD-CONTACT`).
-- MUFG Bank, "（続報）当行委託先が提供するサービスへの不正アクセスについて", 30 November 2026.
+- MUFG Bank, Ltd., "（続報）当行委託先が提供するサービスへの不正アクセスについて",
+  30 November 2026.
   https://www.bk.mufg.jp/news/news2026/pdf/news1130.pdf
-  Used: additional possible leak of about 50,000 customer management numbers transformed so the
-  original number cannot be known (`FD-PSEUDO-REVIEW`). The notice does not describe the
+  Used: a possible additional leak of about 50,000 customer management numbers on which
+  transformation was performed so that the original number would not be known
+  (`FD-PSEUDO-REVIEW`). This figure appears only in this follow-up, not in the 18 November
+  notice. The notice does not describe the
   transform; this package makes no claim about it.
 
-Context read, not quoted in codes: Money Forward's notice of 20 November 2026, updated 30
-November 2026 (https://corp.moneyforward.com/news/info/20261120-mf-press-1/), on system
-identifiers and email addresses it had linked into KARTE; SQAT (LAC) explainer on integration
+Context read, not quoted in codes: Money Forward's notice of 20 November 2026 with an addendum
+of 30 November 2026 on the same page (https://corp.moneyforward.com/news/info/20261120-mf-press-1/),
+which covers Money Forward, Inc. and Money Forward X Co., Ltd. and concerns internal system
+identifiers and email addresses; the addendum revises the counts and adds employee details;
+the two companies said they stopped the KARTE data link and invalidated the integration
+credentials on 14 November; SQAT (LAC) explainer on integration
 credentials and RFC 7009 (https://www.sqat.jp/kawaraban/51267/); TechBag's summary of 13 client
 notices (https://www.thetechbag.com/blog/karte-breach-570-companies-mufg-6-5m-customers). Client
 counts other than MUFG's come from those summaries and are not used in the code.
@@ -65,6 +79,10 @@ counts other than MUFG's come from those summaries and are not used in the code.
   (`FD-PSEUDO-UNKEYED`); k-anonymity.
 
 ## Not available
+
+No source we read confirms that the stolen integration keys were used against a connected
+service. PLAID warned of the risk; MUFG Bank and Money Forward said they had not confirmed
+fraudulent use or other harm arising from the incident as of their notices.
 
 No attribution, indicators of compromise or attacker infrastructure have been published for the
 KARTE intrusion. The package ships no indicators.

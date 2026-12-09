@@ -59,3 +59,21 @@ def test_readme_lists_every_command() -> None:
     readme = (ROOT / "README.md").read_text()
     for cmd in ("blast", "hunt", "fields", "pseudo", "offboard", "pack", "codes"):
         assert f"| `{cmd}` |" in readme, cmd
+
+
+def test_wording_follows_the_sources() -> None:
+    readme = re.sub(r"\s+", " ", (ROOT / "README.md").read_text())
+    sources = re.sub(r"\s+", " ", (ROOT / "docs" / "sources.md").read_text())
+    # MUFG Bank, Ltd.: 6.5 million confirmed on 18 November; 50,000 only in the 30 November follow-up.
+    assert "MUFG Bank, Ltd." in readme
+    assert "reported a confirmed leak of about 6.5 million records" in readme
+    assert "reports a possible additional leak of about 50,000 customer management numbers" in readme
+    assert "appears only in this follow-up" in sources
+    # Money Forward: an addendum, covering both companies.
+    assert "added a 30 November addendum" in readme and "Money Forward X Co., Ltd." in readme
+    # PLAID's counts overlap and are not summed.
+    assert "do not add up" in readme and "must not be added" in sources
+    # The status page and the stolen keys.
+    assert "19 November, 11:08 JST" in readme and "still listed as unresolved" in readme
+    assert "None of the notices we read says the keys were used" in readme
+    assert "15 November 2026, 16:01 JST" in sources and "20:52" not in sources

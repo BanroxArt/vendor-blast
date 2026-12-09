@@ -78,7 +78,7 @@ Source: own.
 
 Severity medium. Credential was revoked at the issuer later than the response target after the vendor's notice.
 
-Source: [KARTE status page, update of 15 Nov 2026 20:52 JST](https://status.karte.io/)
+Source: [KARTE status page, update of 15 Nov 2026 16:01 JST](https://status.karte.io/)
 
 > KARTEと外部サービスとの連携用認証情報（シークレットキー、アクセストークン等）について無効化作業を実施いただきますよう改めてお願いいたします。
 
@@ -194,11 +194,11 @@ Source: [MUFG Bank, follow-up notice, 30 Nov 2026](https://www.bk.mufg.jp/news/n
 
 > 元の番号が分からないよう変換処理を行ったもの
 
-*(customer management numbers) transformed so that the original number cannot be known*
+*(customer management numbers) on which transformation was performed so that the original number would not be known.* The bank reported these as a possible additional leak of about 50,000; its notice does not describe the transform.
 
 ### `FD-CACHE`
 
-Severity medium. Vendor cache was in scope; every field that can pass through the cache counts as leaked.
+Severity medium. Vendor cache was in scope; every field that can pass through the cache is treated as possibly leaked.
 
 Source: [PLAID, Inc., TDnet filing on investigation results, 20 Nov 2026](https://www2.jpx.co.jp/disc/41650/140120261119583758.pdf)
 
@@ -220,7 +220,7 @@ Source: [MUFG Bank, notice on unauthorised access at a contractor, 18 Nov 2026](
 
 > 第三者がお客さまを特定できる情報やお客さまに連絡するための情報は含まれておりません。
 
-*It contains no information that lets a third party identify a customer or contact them.*
+*It contains no information that lets a third party identify a customer or contact them.* (MUFG Bank's statement about its own data; the code records why a feed's tier is low and is not a claim about any other bank.)
 
 ## Ended relationships (`vblast offboard`)
 

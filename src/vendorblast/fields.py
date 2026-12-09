@@ -1,7 +1,8 @@
 """What the vendor held about your customers, and how much harm each feed can do.
 
-The KARTE client notices make the point on their own: clients that sent age bands, regions or
-keyed IDs lost exactly that, and clients that sent names and email addresses lost those. This
+The KARTE client notices make the point on their own: MUFG Bank reported gender, age and
+region records, and, as a possible additional leak, transformed customer management numbers;
+Money Forward reported internal identifiers and email addresses. This
 module scores each feed you send to a vendor by the classes of field in it, measures how well a
 quasi-identifier set hides people on a sample (k-anonymity), and checks pseudonyms.
 """
@@ -238,7 +239,9 @@ def assess_feeds(
                     tier = max(tier, 1)
 
         if inc is not None and "cache" in inc.categories and feed.cacheable:
-            findings.append(_f("FD-CACHE", subject, "cacheable feed; treat every field as leaked", ev))
+            findings.append(
+                _f("FD-CACHE", subject, "cacheable feed; treat every field as possibly leaked", ev)
+            )
         if feed.includes_former:
             findings.append(_f("FD-FORMER", subject, "feed includes former customers", ev))
             tier = max(tier, 1)

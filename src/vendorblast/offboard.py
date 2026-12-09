@@ -1,8 +1,9 @@
 """Ended vendor relationships: data that should be gone and keys that should be dead.
 
 The KARTE filing of 20 November 2026 says data from clients whose contracts had ended was still
-held and leaked with the rest. The interagency third-party guidance lists return or destruction
-of data, and the access a vendor still has, among the things to manage at termination.
+held and included in what PLAID treats as leaked. The interagency third-party guidance lists
+return or destruction of data, and the access a vendor still has, among the things to manage at
+termination.
 """
 
 from __future__ import annotations
